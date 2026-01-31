@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>CS & AI — GATE DA Online Coaching | csandai.com</title>
+  <meta name="description" content="CS & AI (csandai.com) — GATE DA in-depth online coaching: recorded lectures, practice questions, mock tests, and mentorship. LMS launching soon." />
+  <meta name="robots" content="index,follow" />
+  <link rel="canonical" href="https://csandai.com/" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="CS & AI — GATE DA Online Coaching" />
+  <meta property="og:description" content="In-depth GATE DA online coaching. LMS launching soon. Join the early access list." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://csandai.com/" />
+
+  <!-- Favicon (optional) -->
+  <!-- <link rel="icon" href="/favicon.ico" /> -->
+
+  <style>
+    :root{
+      --bg:#070A12;
+      --card: rgba(255,255,255,0.06);
+      --card2: rgba(255,255,255,0.10);
+      --text:#EAF0FF;
+      --muted: rgba(234,240,255,0.72);
+      --line: rgba(255,255,255,0.12);
+      --accent:#7C5CFF;
+      --accent2:#00E5FF;
+      --shadow: 0 12px 40px rgba(0,0,0,0.55);
+      --radius: 18px;
+      --max: 1080px;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      background: radial-gradient(1200px 600px at 70% 20%, rgba(124,92,255,0.35), transparent 60%),
+                  radial-gradient(1000px 520px at 20% 70%, rgba(0,229,255,0.22), transparent 55%),
+                  var(--bg);
+      color: var(--text);
+      overflow-x:hidden;
+    }
+
+    a{color:inherit; text-decoration:none}
+    .wrap{
+      width: min(var(--max), calc(100% - 40px));
+      margin: 0 auto;
+      padding: 28px 0 60px;
+    }
+
+    /* Top bar */
+    .topbar{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:14px;
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.04));
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+    }
+    .brand{
+      display:flex; align-items:center; gap:12px;
+      min-width: 220px;
+    }
+    .logo{
+      width:40px; height:40px; border-radius: 14px;
+      background: conic-gradient(from 180deg, var(--accent), var(--accent2), var(--accent));
+      box-shadow: 0 10px 30px rgba(124,92,255,0.35);
+      position:relative;
+    }
+    .logo::after{
+      content:"";
+      position:absolute; inset:2px;
+      border-radius: 12px;
+      background: rgba(7,10,18,0.55);
+      border: 1px solid rgba(255,255,255,0.18);
+    }
+    .brand h1{
+      margin:0;
+      font-size: 15px;
+      letter-spacing: 0.3px;
+      line-height:1.1;
+    }
+    .brand p{
+      margin:3px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .nav{
+      display:flex; align-items:center; gap:10px;
+      flex-wrap: wrap;
+      justify-content:flex-end;
+    }
+
+    .pill{
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255,255,255,0.05);
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .btn{
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.18);
+      background: linear-gradient(135deg, rgba(124,92,255,0.95), rgba(0,229,255,0.65));
+      color: #061018;
+      font-weight: 700;
+      font-size: 13px;
+      box-shadow: 0 14px 40px rgba(124,92,255,0.25);
+      cursor:pointer;
+      display:inline-flex; align-items:center; gap:8px;
+    }
+    .btn.secondary{
+      background: rgba(255,255,255,0.08);
+      color: var(--text);
+      font-weight: 600;
+      box-shadow:none;
+    }
+
+    /* Hero */
+    .hero{
+      margin-top: 22px;
+      display:grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .card{
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.03));
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+      overflow:hidden;
+    }
+
+    .hero-left{
+      padding: 26px 26px 22px;
+      position: relative;
+    }
+    .tag{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.05);
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 16px;
+      width: fit-content;
+    }
+    .dot{
+      width:10px; height:10px; border-radius: 999px;
+      background: var(--accent2);
+      box-shadow: 0 0 18px rgba(0,229,255,0.6);
+    }
+    .hero-left h2{
+      margin:0 0 10px;
+      font-size: clamp(28px, 4.2vw, 44px);
+      line-height: 1.05;
+      letter-spacing: -0.5px;
+    }
+    .hero-left h2 span{
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .hero-left p{
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.6;
+      max-width: 60ch;
+    }
+
+    .cta{
+      display:flex;
+      gap:10px;
+      flex-wrap: wrap;
+      margin: 14px 0 0;
+    }
+
+    .mini{
+      margin-top: 14px;
+      display:flex;
+      gap:10px;
+      flex-wrap: wrap;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .mini div{
+      padding: 8px 10px;
+      border: 1px dashed rgba(255,255,255,0.18);
+      border-radius: 12px;
+      background: rgba(255,255,255,0.03);
+    }
+
+    /* Right card - early access */
+    .hero-right{
+      padding: 22px;
+      display:flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .hero-right h3{
+      margin:0;
+      font-size: 18px;
+      letter-spacing: -0.2px;
+    }
+    .hero-right p{
+      margin:0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height:1.6;
+    }
+    form{
+      margin-top: 8px;
+      display:grid;
+      gap: 10px;
+    }
+    input, textarea{
+      width:100%;
+      padding: 12px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.16);
+      background: rgba(7,10,18,0.55);
+      color: var(--text);
+      outline:none;
+      font-size: 14px;
+    }
+    input::placeholder, textarea::placeholder{color: rgba(234,240,255,0.45)}
+    textarea{min-height: 84px; resize: vertical}
+
+    .note{
+      font-size: 12px;
+      color: rgba(234,240,255,0.55);
+    }
+
+    /* Sections */
+    .grid{
+      margin-top: 18px;
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .feature{
+      padding: 18px;
+    }
+    .feature h4{
+      margin:0 0 6px;
+      font-size: 15px;
+    }
+    .feature p{
+      margin:0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .footer{
+      margin-top: 18px;
+      padding: 16px 18px;
+      display:flex;
+      justify-content: space-between;
+      align-items:center;
+      gap:12px;
+      flex-wrap: wrap;
+      color: rgba(234,240,255,0.6);
+      font-size: 12px;
+    }
+
+    .links{
+      display:flex; gap:10px; flex-wrap: wrap;
+    }
+    .links a{
+      padding: 8px 10px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255,255,255,0.03);
+    }
+
+    /* Responsive */
+    @media (max-width: 920px){
+      .hero{grid-template-columns: 1fr}
+      .brand{min-width:auto}
+      .grid{grid-template-columns: 1fr}
+    }
+  </style>
+
+  <!-- Minimal JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "EducationalOrganization",
+    "name": "CS & AI",
+    "url": "https://csandai.com",
+    "description": "GATE DA in-depth online coaching with recorded lectures, practice questions, mock tests, and mentorship.",
+    "sameAs": []
+  }
+  </script>
+</head>
+
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <h1>CS & AI</h1>
+          <p>GATE DA Online Coaching • csandai.com</p>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Top navigation">
+        <span class="pill">LMS launching soon</span>
+        <a class="btn secondary" href="#syllabus">Syllabus</a>
+        <a class="btn" href="#early-access">Join Early Access</a>
+      </nav>
+    </header>
+
+    <main class="hero">
+      <section class="card hero-left">
+        <div class="tag"><span class="dot"></span> Starting with <strong>GATE DA</strong> — full in-depth prep</div>
+        <h2>
+          Crack <span>GATE DA</span> with structured learning, practice, and tests.
+        </h2>
+        <p>
+          We’re building a complete GATE DA platform: <strong>recorded lectures</strong>, <strong>topic-wise practice</strong>,
+          <strong>mock tests</strong>, and <strong>mentorship</strong>. Until the LMS is ready, join the early access list to get updates.
+        </p>
+
+        <div class="cta">
+          <a class="btn" href="#early-access">Get Early Access</a>
+          <a class="btn secondary" href="#features">What you’ll get</a>
+          <!-- WhatsApp: replace 91XXXXXXXXXX with your number -->
+          <a class="btn secondary" href="https://wa.me/91XXXXXXXXXX?text=Hi%20CS%20%26%20AI%2C%20I%20want%20updates%20for%20GATE%20DA%20coaching." target="_blank" rel="noopener">
+            WhatsApp
+          </a>
+        </div>
+
+        <div class="mini" aria-label="Highlights">
+          <div>📘 Full syllabus coverage</div>
+          <div>🧠 Concept + maths + PYQs</div>
+          <div>🧪 Weekly tests</div>
+          <div>📈 Progress tracking</div>
+        </div>
+      </section>
+
+      <aside id="early-access" class="card hero-right">
+        <h3>Join the Early Access List</h3>
+        <p>Get launch updates, free resources, and early-bird pricing when we go live.</p>
+
+        <!-- Email capture using Formspree (recommended) -->
+        <!-- 1) Create a free Formspree form, 2) Replace action URL below -->
+        <form id="leadForm" action="https://formspree.io/f/REPLACE_ME" method="POST">
+          <input name="name" placeholder="Your name" autocomplete="name" />
+          <input name="email" type="email" placeholder="Email address" required autocomplete="email" />
+          <input name="phone" placeholder="WhatsApp number (optional)" autocomplete="tel" />
+          <textarea name="message" placeholder="What do you need most? (PYQs / tests / notes / mentorship)"></textarea>
+
+          <button class="btn" type="submit">Notify Me</button>
+          <div class="note">No spam. Unsubscribe anytime.</div>
+          <div id="formMsg" class="note" role="status" aria-live="polite"></div>
+        </form>
+      </aside>
+    </main>
+
+    <section id="features" class="grid" aria-label="Features">
+      <div class="card feature">
+        <h4>Recorded + Live Support</h4>
+        <p>High-quality recorded lectures with doubt support & guided problem-solving sessions.</p>
+      </div>
+      <div class="card feature">
+        <h4>Practice Questions + PYQs</h4>
+        <p>Topic-wise question bank with solutions, GATE-pattern practice, and PYQ breakdowns.</p>
+      </div>
+      <div class="card feature">
+        <h4>Mock Tests + Analytics</h4>
+        <p>Full-length tests, sectionals, and performance analytics to target weak areas.</p>
+      </div>
+    </section>
+
+    <section id="syllabus" class="grid" aria-label="Syllabus">
+      <div class="card feature">
+        <h4>Math & Probability</h4>
+        <p>Linear algebra, calculus basics, probability, statistics — with exam-oriented practice.</p>
+      </div>
+      <div class="card feature">
+        <h4>ML / AI Foundations</h4>
+        <p>Supervised/unsupervised learning, optimization intuition, evaluation metrics, basics of DL.</p>
+      </div>
+      <div class="card feature">
+        <h4>CS Core for DA</h4>
+        <p>Programming, data structures, algorithms, DBMS, and essential CS concepts for DA.</p>
+      </div>
+    </section>
+
+    <footer class="card footer">
+      <div>
+        © <span id="year"></span> CS & AI • csandai.com • All rights reserved
+      </div>
+      <div class="links">
+        <!-- Replace with your real handles later -->
+        <a href="#" onclick="alert('Add your YouTube link here'); return false;">YouTube</a>
+        <a href="#" onclick="alert('Add your Telegram link here'); return false;">Telegram</a>
+        <a href="#" onclick="alert('Add your LinkedIn link here'); return false;">LinkedIn</a>
+        <a href="mailto:hello@csandai.com">Contact</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Nice UX message for Formspree submission
+    const form = document.getElementById("leadForm");
+    const msg = document.getElementById("formMsg");
+
+    form.addEventListener("submit", async (e) => {
+      // If you haven't replaced the Formspree URL, stop and show message
+      if (form.action.includes("REPLACE_ME")) {
+        e.preventDefault();
+        msg.textContent = "Setup needed: Replace the Formspree URL in the form action. (See instructions below.)";
+        return;
+      }
+
+      e.preventDefault();
+      msg.textContent = "Submitting...";
+
+      try {
+        const data = new FormData(form);
+        const res = await fetch(form.action, {
+          method: "POST",
+          body: data,
+          headers: { "Accept": "application/json" }
+        });
+
+        if (res.ok) {
+          form.reset();
+          msg.textContent = "✅ Thanks! You're on the early access list.";
+        } else {
+          msg.textContent = "⚠️ Could not submit. Try again or email hello@csandai.com";
+        }
+      } catch (err) {
+        msg.textContent = "⚠️ Network error. Try again or email hello@csandai.com";
+      }
+    });
+  </script>
+</body>
+</html>
